@@ -1,4 +1,10 @@
-import { History, ChartColumn, ScanSearch, Lightbulb } from "lucide-react";
+
+import {
+  History,
+  ChartColumn,
+  ScanSearch,
+  Lightbulb,
+} from "lucide-react";
 
 const features = [
   {
@@ -6,28 +12,28 @@ const features = [
     icon: History,
     title: "Historical Results",
     description:
-      "Browse previous PCSO lotto draws and review winning combinations across supported games.",
+      "Browse previous lotto draws, winning combinations, draw dates, and available jackpot information across nine supported games.",
   },
   {
     number: "02",
     icon: ChartColumn,
     title: "Number Statistics",
     description:
-      "Explore number frequency, distribution, and historical appearances using available draw data.",
+      "Explore historical number frequency and identify which numbers appeared more or less often in previous draws.",
   },
   {
     number: "03",
     icon: ScanSearch,
     title: "Pattern Analysis",
     description:
-      "Examine odd and even distributions, number ranges, and other characteristics of past results.",
+      "Examine historical distributions, including odd and even compositions, number ranges, and other draw characteristics.",
   },
   {
     number: "04",
     icon: Lightbulb,
-    title: "Statistical Exploration",
+    title: "Ranked Combinations",
     description:
-      "Review data-based number combinations and analytical insights without treating them as guaranteed predictions.",
+      "Explore algorithmically ranked number combinations evaluated using historical frequency, recent appearances, and statistical criteria.",
   },
 ];
 
@@ -35,6 +41,7 @@ export default function FeaturesSection() {
   return (
     <section id="features" className="bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Section Header */}
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C95750]">
             What you can explore
@@ -45,12 +52,13 @@ export default function FeaturesSection() {
           </h2>
 
           <p className="mt-5 text-base leading-8 text-slate-600">
-            Turn historical lotto results into organized information. Explore
-            the numbers, understand their distributions, and examine the data
-            behind every draw.
+            Explore historical results through organized data,
+            statistical analysis, and algorithmically ranked
+            combinations.
           </p>
         </div>
 
+        {/* Features Grid */}
         <div className="mt-14 grid border-l border-t border-slate-200 sm:grid-cols-2">
           {features.map((feature) => {
             const Icon = feature.icon;
@@ -81,6 +89,13 @@ export default function FeaturesSection() {
             );
           })}
         </div>
+
+        {/* Disclaimer */}
+        <p className="mt-5 text-xs leading-6 text-slate-500">
+          Statistical insights and ranked combinations are for
+          informational purposes only. They do not predict winning
+          numbers or improve the probability of winning.
+        </p>
       </div>
     </section>
   );
