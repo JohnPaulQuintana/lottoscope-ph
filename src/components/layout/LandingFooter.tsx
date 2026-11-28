@@ -1,3 +1,4 @@
+
 import { ArrowUpRight } from "lucide-react";
 import BrandLogo from "../BrandLogo";
 
@@ -69,9 +70,16 @@ export default function LandingFooter() {
             guarantee future lottery outcomes. Please play responsibly.
           </p>
 
-          <p className="mt-5 text-xs text-white/50">
-            © {new Date().getFullYear()} LottoScope PH. All rights reserved.
-          </p>
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-white/50">
+              © {new Date().getFullYear()} LottoScope PH. All rights reserved.
+            </p>
+
+            <p className="text-xs text-white/60">
+              Designed & Developed by{" "}
+              <span className="font-semibold text-white">JP Quintana</span>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
