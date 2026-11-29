@@ -8,11 +8,72 @@ export interface PredictionBreakdown {
   sum: number;
 }
 
+export interface PredictionFrequencyNumber {
+  number: number;
+  appearances: number;
+  appearanceRate: number;
+}
+
+export interface PredictionHistoricalFrequency {
+  totalDraws: number;
+  numbers: PredictionFrequencyNumber[];
+}
+
+export interface PredictionRecentFrequency {
+  recentDrawCount: number;
+  numbers: PredictionFrequencyNumber[];
+}
+
+export interface PredictionParity {
+  odd: number;
+  even: number;
+  description: string;
+}
+
+export interface PredictionRange {
+  boundaries: {
+    low: {
+      min: number;
+      max: number;
+    };
+    middle: {
+      min: number;
+      max: number;
+    };
+    high: {
+      min: number;
+      max: number;
+    };
+  };
+  distribution: {
+    low: number;
+    middle: number;
+    high: number;
+  };
+  description: string;
+}
+
+export interface PredictionSum {
+  combinationSum: number;
+  historicalAverage: number;
+  differenceFromAverage: number;
+  description: string;
+}
+
+export interface PredictionAnalysis {
+  historicalFrequency: PredictionHistoricalFrequency;
+  recentFrequency: PredictionRecentFrequency;
+  parity: PredictionParity;
+  range: PredictionRange;
+  sum: PredictionSum;
+}
+
 export interface PredictionRecommendation {
   ranking: number;
   combination: number[];
   score: number;
   breakdown: PredictionBreakdown;
+  analysis: PredictionAnalysis;
 }
 
 export interface PredictionsResponse {

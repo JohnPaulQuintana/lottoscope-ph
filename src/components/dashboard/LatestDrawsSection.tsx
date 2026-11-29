@@ -13,13 +13,14 @@ const currencyFormatter = new Intl.NumberFormat("en-PH", {
 
 const numberFormatter = new Intl.NumberFormat("en-PH");
 
+// 
 const ballStyles = [
-  "border-[#E7B943] bg-[#FFF8E5] text-[#8A6510]",
-  "border-[#123D68] bg-[#EAF1F8] text-[#123D68]",
-  "border-[#C95750] bg-[#FCEDEC] text-[#A43D37]",
-  "border-[#D6A52D] bg-[#FDF2D0] text-[#805D0A]",
-  "border-[#345D83] bg-[#EAF1F8] text-[#173653]",
-  "border-[#C95750] bg-[#FCEDEC] text-[#A43D37]",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
 ];
 
 function formatDrawDate(date: string) {
@@ -70,7 +71,7 @@ export default function LatestDrawsSection({ game }: LatestDrawsSectionProps) {
   return (
     <section className="mt-8">
       {/* Blue Banner */}
-      <div className="overflow-hidden border border-[#173653] bg-[#102B46] text-white">
+      <div className="overflow-hidden border rounded-sm border-[#173653] bg-[#102B46] text-white">
         <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-7">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E7B943]">
@@ -85,7 +86,7 @@ export default function LatestDrawsSection({ game }: LatestDrawsSectionProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-3 border border-white/10 bg-white/5 px-4 py-3">
+            <div className="flex items-center gap-3 border rounded-sm border-white/10 bg-white/5 px-4 py-3">
               <Trophy size={19} className="text-[#E7B943]" />
 
               <div>
@@ -99,7 +100,7 @@ export default function LatestDrawsSection({ game }: LatestDrawsSectionProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 border border-white/10 bg-white/5 px-4 py-3">
+            <div className="flex items-center gap-3 border rounded-sm border-white/10 bg-white/5 px-4 py-3">
               <Users size={19} className="text-[#E7B943]" />
 
               <div>
@@ -172,7 +173,7 @@ export default function LatestDrawsSection({ game }: LatestDrawsSectionProps) {
           {draws.map((draw, index) => (
             <article
               key={`${draw.game}-${draw.date}-${draw.time}`}
-              className="border border-slate-200 bg-white"
+              className="border rounded-sm border-slate-200 bg-white"
             >
               {/* Date and Label */}
               <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-[#FAFAF8] px-4 py-3 sm:px-5">
@@ -198,13 +199,9 @@ export default function LatestDrawsSection({ game }: LatestDrawsSectionProps) {
                   {draw.numbers.map((number, numberIndex) => (
                     <div
                       key={`${draw.date}-${number}-${numberIndex}`}
-                      className={
-                        isDigitGame
-                          ? "flex h-11 w-10 shrink-0 items-center justify-center border border-[#123D68] bg-[#EAF1F8] text-base font-black text-[#123D68] sm:h-12 sm:w-11 sm:text-lg"
-                          : `flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-sm font-black shadow-[0_2px_0_rgba(0,0,0,0.08)] sm:h-12 sm:w-12 sm:text-base ${
-                              ballStyles[numberIndex % ballStyles.length]
-                            }`
-                      }
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-sm font-black shadow-[0_2px_0_rgba(0,0,0,0.08)] sm:h-12 sm:w-12 sm:text-base ${
+                        ballStyles[numberIndex % ballStyles.length]
+                      }`}
                     >
                       {isDigitGame
                         ? String(number)

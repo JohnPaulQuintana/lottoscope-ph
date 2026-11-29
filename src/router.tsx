@@ -12,6 +12,7 @@ import PlatformPage from "./pages/PlatformPage";
 import DrawResultsPage from "./pages/DrawResultsPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import PredictionsPage from "./pages/PredictionsPage";
+import CombinationAnalyzerPage from "./pages/CombinationAnalyzerPage";
 
 const rootRoute = createRootRoute({
   component: () => <Outlet />,
@@ -53,6 +54,12 @@ const predictionsRoute = createRoute({
   component: PredictionsPage,
 });
 
+const analyzerRoute = createRoute({
+  getParentRoute: () => platformLayoutRoute,
+  path: "/analyzer",
+  component: CombinationAnalyzerPage,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   platformLayoutRoute.addChildren([
@@ -60,6 +67,7 @@ const routeTree = rootRoute.addChildren([
     drawResultsRoute,
     analyticsRoute,
     predictionsRoute,
+    analyzerRoute
   ]),
 ]);
 

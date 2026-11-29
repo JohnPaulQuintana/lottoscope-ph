@@ -1,9 +1,11 @@
+
 import { useState } from "react";
 import {
   LayoutDashboard,
   History,
   ChartColumn,
   Sparkles,
+  ScanSearch,
   Menu,
   X,
 } from "lucide-react";
@@ -29,6 +31,11 @@ const navigation = [
     label: "Predictions",
     icon: Sparkles,
     path: "/app/predictions",
+  },
+  {
+    label: "Number Analyzer",
+    icon: ScanSearch,
+    path: "/app/analyzer",
   },
 ];
 

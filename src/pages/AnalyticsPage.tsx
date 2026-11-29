@@ -20,33 +20,59 @@ export default function AnalyticsPage() {
 
   return (
     <div className="min-w-0 space-y-8">
-      <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-bold tracking-[0.16em] text-[#123D68]">
-            LOTTO DATA & ANALYTICS
-          </p>
+      <section className="flex flex-col gap-5">
+  {/* Page Heading */}
+  <div className="w-full rounded-sm bg-[#123D68] p-6 sm:p-8">
+    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D9B34C]">
+      LottoScope Archive
+    </p>
 
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-            Number Analytics
-          </h1>
+    <h1 className="mt-2 text-2xl font-bold tracking-tight text-white">
+      Number Analytics
+    </h1>
 
-          <p className="mt-2 text-sm text-slate-500">
-            Explore historical number frequency and draw statistics.
-          </p>
-        </div>
+    <p className="mt-2 text-sm text-blue-100/80">
+      Explore historical number frequency and draw statistics.
+    </p>
+  </div>
 
-        <select
-          value={selectedGame}
-          onChange={(event) => setSelectedGame(event.target.value)}
-          className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 outline-none focus:border-[#123D68] sm:w-64"
-        >
-          {games.map((game) => (
-            <option key={game.slug} value={game.slug}>
+  {/* Game Tabs */}
+  <div className="min-w-0">
+    <div className="mb-3 flex items-center justify-between">
+      <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+        Select Lotto Game
+      </h2>
+
+      <span className="text-xs text-slate-400">
+        {games.length} games
+      </span>
+    </div>
+
+    <div className="overflow-x-auto scrollbar-hide">
+      <div className="flex w-max min-w-full flex-nowrap gap-2">
+        {games.map((game) => {
+          const isActive = selectedGame === game.slug;
+
+          return (
+            <button
+              key={game.slug}
+              type="button"
+              onClick={() => setSelectedGame(game.slug)}
+              aria-pressed={isActive}
+              className={`shrink-0 rounded-sm border px-5 py-2 text-sm font-bold whitespace-nowrap transition-all duration-200 ${
+                isActive
+                  ? "border-[#123D68] bg-[#123D68] text-white shadow-sm"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-[#123D68] hover:bg-[#EDF2F6] hover:text-[#123D68]"
+              }`}
+            >
               {game.name}
-            </option>
-          ))}
-        </select>
-      </section>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
 
       {isLoading && (
         <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">

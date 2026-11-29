@@ -1,101 +1,100 @@
 
-import {
-  Database,
-  ShieldCheck,
-  ChartNoAxesCombined,
-} from "lucide-react";
+import { Hash, Ticket } from "lucide-react";
+import { useGames } from "../../hooks/useGames";
 
-const principles = [
-  {
-    icon: Database,
-    title: "Historical data",
-    description:
-      "Organized records of Philippine lotto draws across nine supported games.",
-  },
-  {
-    icon: ChartNoAxesCombined,
-    title: "Data-driven analysis",
-    description:
-      "Statistical tools for exploring number frequency, distributions, and historical patterns.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Transparent insights",
-    description:
-      "Clear presentation of historical observations, analytical results, and their limitations.",
-  },
-];
+export default function GamesSection() {
+  const { data, isLoading, isError } = useGames();
 
-export default function AboutSection() {
+  const games = data?.data.games ?? [];
+
+  const getGameFormat = (game: (typeof games)[number]) => {
+    if (game.type === "digit") {
+      return `${game.digitCount}-digit result`;
+    }
+
+    return `${game.pickCount} numbers from ${game.minNumber}–${game.maxNumber}`;
+  };
+
   return (
-    <section id="about" className="bg-white py-20 sm:py-28">
+    <section id="games" className="bg-[#F8F8F6] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C95750]">
-              About LottoScope PH
-            </p>
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C95750]">
+            Supported games
+          </p>
 
-            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#173653] sm:text-4xl">
-              Understand the numbers. Not just the results.
-            </h2>
+          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#173653] sm:text-4xl">
+            Philippine lotto games, all in one place.
+          </h2>
 
-            <p className="mt-6 text-base leading-8 text-slate-600">
-              LottoScope PH is an independent data exploration
-              platform designed to make Philippine lotto history
-              easier to browse, understand, and analyze.
-            </p>
+          <p className="mt-5 text-base leading-8 text-slate-600">
+            Browse historical draw results across supported Philippine
+            lotto games and explore the data behind previous draws.
+          </p>
+        </div>
 
-            <p className="mt-4 text-base leading-8 text-slate-600">
-              It brings historical draw results and statistical
-              tools together in one place, helping users explore
-              number patterns and examine the data behind previous
-              draws.
-            </p>
+        {isLoading && (
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 9 }).map((_, index) => (
+              <div
+                key={index}
+                className="h-44 animate-pulse border border-slate-200 bg-white"
+              />
+            ))}
           </div>
+        )}
 
-          <div className="divide-y divide-slate-200 border-y border-slate-200">
-            {principles.map((item, index) => {
-              const Icon = item.icon;
+        {isError && (
+          <p className="mt-10 text-sm text-red-600">
+            Unable to load lotto games. Please try again later.
+          </p>
+        )}
+
+        {!isLoading && !isError && (
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {games.map((game, index) => {
+              const Icon =
+                game.type === "digit" ? Hash : Ticket;
 
               return (
-                <div key={item.title} className="flex gap-5 py-7">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#EDF2F6] text-[#123D68]">
-                    <Icon size={21} strokeWidth={1.8} />
+                <article
+                  key={game.key}
+                  className="border border-slate-200 bg-white p-6 transition-colors hover:border-[#123D68]/40"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-10 w-10 items-center justify-center bg-[#EDF2F6] text-[#123D68]">
+                      <Icon size={20} strokeWidth={1.8} />
+                    </div>
+
+                    <span className="text-xs font-semibold tracking-wider text-slate-400">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
 
-                  <div>
-                    <p className="text-xs font-semibold tracking-widest text-slate-400">
-                      0{index + 1}
-                    </p>
+                  <h3 className="mt-5 text-lg font-bold text-[#173653]">
+                    {game.name}
+                  </h3>
 
-                    <h3 className="mt-1 text-base font-bold text-[#173653]">
-                      {item.title}
-                    </h3>
+                  <p className="mt-2 text-sm text-slate-600">
+                    {getGameFormat(game)}
+                  </p>
 
-                    <p className="mt-2 text-sm leading-7 text-slate-600">
-                      {item.description}
-                    </p>
+                  <div className="mt-5 border-t border-slate-100 pt-4">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      {game.type} game
+                    </span>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
-        </div>
+        )}
 
-        <div className="mt-16 px-1">
-          <h3 className="text-sm font-bold text-[#173653]">
-            Important information
-          </h3>
-
-          <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-500">
-            LottoScope PH is an independent project and is not
-            affiliated with or endorsed by the Philippine Charity
-            Sweepstakes Office (PCSO). Historical statistics and
-            analytical results do not predict winning numbers or
-            guarantee future lottery outcomes. Please play responsibly.
-          </p>
-        </div>
+        <p className="mt-6 text-xs leading-6 text-slate-500">
+          Historical results are available across all supported games.
+          Advanced statistics and ranked combinations are available
+          for supported six-number combination games.
+        </p>
       </div>
     </section>
   );

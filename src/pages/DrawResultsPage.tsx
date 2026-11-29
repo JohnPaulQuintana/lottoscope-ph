@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { CalendarDays, Clock3, Trophy } from "lucide-react";
 
@@ -12,12 +11,13 @@ const currencyFormatter = new Intl.NumberFormat("en-PH", {
 });
 
 const ballStyles = [
-  "border-[#E7B943] bg-[#FFF8E5] text-[#8A6510]",
-  "border-[#123D68] bg-[#EAF1F8] text-[#123D68]",
-  "border-[#C95750] bg-[#FCEDEC] text-[#A43D37]",
-  "border-[#D6A52D] bg-[#FDF2D0] text-[#805D0A]",
-  "border-[#345D83] bg-[#EAF1F8] text-[#173653]",
-  "border-[#C95750] bg-[#FCEDEC] text-[#A43D37]",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
+  "border-[#123D68] bg-[#123D68] text-white",
+  
 ];
 
 function formatDrawDate(date: string) {
@@ -92,16 +92,16 @@ export default function DrawResultsPage() {
   return (
     <div className="min-w-0">
       {/* Page Heading */}
-      <div className="mb-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B18A2D]">
+      <div className="mb-6 rounded-sm bg-[#123D68] p-6 sm:p-8">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D9B34C]">
           LottoScope Archive
         </p>
 
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#173653] sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           Draw Results
         </h1>
 
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-blue-100/80">
           Browse historical Philippine lotto draw results.
         </p>
       </div>
@@ -113,9 +113,7 @@ export default function DrawResultsPage() {
             Select Lotto Game
           </h2>
 
-          <span className="text-xs text-slate-400">
-            {games.length} games
-          </span>
+          <span className="text-xs text-slate-400">{games.length} games</span>
         </div>
 
         <div className="flex gap-2 overflow-x-auto pb-2">
@@ -128,7 +126,7 @@ export default function DrawResultsPage() {
                 type="button"
                 onClick={() => handleGameChange(game.slug)}
                 aria-pressed={isActive}
-                className={`shrink-0 border px-4 py-2.5 text-xs font-bold transition-colors ${
+                className={`shrink-0 border px-4 py-2.5 rounded-sm text-xs font-bold transition-colors ${
                   isActive
                     ? "border-[#123D68] bg-[#123D68] text-white"
                     : "border-slate-200 bg-white text-slate-600 hover:border-[#123D68]"
