@@ -3,7 +3,6 @@ import {
   Activity,
   AlertCircle,
   BarChart3,
-  CheckCircle2,
   LoaderCircle,
   RotateCcw,
 } from "lucide-react";
