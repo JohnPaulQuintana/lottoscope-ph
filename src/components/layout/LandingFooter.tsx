@@ -14,8 +14,8 @@ export default function LandingFooter() {
             />
 
             <p className="mt-5 text-sm leading-7 text-white/70">
-              A platform for exploring Philippine lotto results, historical
-              data, and statistical insights.
+              An independent platform for exploring Philippine lotto
+              results, historical data, and statistical insights.
             </p>
           </div>
 
@@ -65,14 +65,16 @@ export default function LandingFooter() {
 
         <div className="mt-14 border-t border-white/15 pt-6">
           <p className="text-xs leading-6 text-white/60">
-            LottoScope PH is an independent project and is not affiliated with
-            or endorsed by PCSO. Historical statistics do not predict or
-            guarantee future lottery outcomes. Please play responsibly.
+            BilangLab PH is an independent analytics project and is not
+            affiliated with or endorsed by the Philippine Charity
+            Sweepstakes Office (PCSO). Historical statistics do not
+            predict or guarantee future lottery outcomes. Please play
+            responsibly.
           </p>
 
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-white/50">
-              © {new Date().getFullYear()} LottoScope PH. All rights reserved.
+              © {new Date().getFullYear()} BilangLab PH. All rights reserved.
             </p>
 
             <p className="text-xs text-white/60">

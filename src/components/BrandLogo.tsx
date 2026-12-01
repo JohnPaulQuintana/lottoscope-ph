@@ -1,3 +1,4 @@
+
 import type { SVGProps } from "react";
 
 interface BrandLogoProps {
@@ -13,21 +14,37 @@ function LogoMark(props: SVGProps<SVGSVGElement>) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="LottoScope symbol"
+      aria-label="BilangLab symbol"
       {...props}
     >
-      <circle cx="27" cy="27" r="18" stroke="currentColor" strokeWidth="4" />
+      {/* Laboratory flask */}
+      <path
+        d="M24 9V24L13 44C10.5 48.5 14 54 19 54H45C50 54 53.5 48.5 51 44L40 24V9"
+        stroke="currentColor"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
 
       <path
-        d="M40 40L54 54"
+        d="M24 9H40"
         stroke="currentColor"
-        strokeWidth="5"
+        strokeWidth="3.5"
         strokeLinecap="round"
       />
 
-      <circle cx="21" cy="21" r="3.5" fill="#E7B943" />
-      <circle cx="33" cy="21" r="3.5" fill="#C95750" />
-      <circle cx="27" cy="33" r="3.5" fill="currentColor" />
+      {/* Liquid level */}
+      <path
+        d="M17 43H47"
+        stroke="#E7B943"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+
+      {/* Data points */}
+      <circle cx="25" cy="35" r="3.5" fill="#E7B943" />
+      <circle cx="37" cy="29" r="3.5" fill="#C95750" />
+      <circle cx="39" cy="43" r="3.5" fill="currentColor" />
     </svg>
   );
 }
@@ -46,15 +63,16 @@ export default function BrandLogo({
         <LogoMark className="h-[78%] w-[78%]" aria-hidden="true" />
       </div>
 
-      <div className="flex flex-col">
+      <div className="flex flex-col items-start">
         <span className="text-xl font-bold leading-tight tracking-tight text-[#123D68]">
-          LottoScope
+          Bilang
+          <span className="text-[#C95750]">Lab</span>
           <span className="ml-1 text-[#C95750]">PH</span>
         </span>
 
         {showTagline && (
           <span className="mt-0.5 text-[9px] font-semibold tracking-[0.16em] text-slate-500">
-            LOTTO DATA & ANALYTICS
+            PHILIPPINE LOTTERY ANALYTICS
           </span>
         )}
       </div>

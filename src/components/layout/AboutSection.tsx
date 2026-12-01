@@ -1,3 +1,4 @@
+
 import { Database, ShieldCheck, ChartNoAxesCombined } from "lucide-react";
 
 const principles = [
@@ -5,19 +6,19 @@ const principles = [
     icon: Database,
     title: "Historical data",
     description:
-      "Information organized around recorded lotto results and supported games.",
+      "Explore recorded Philippine lotto results across supported games in one organized platform.",
   },
   {
     icon: ChartNoAxesCombined,
-    title: "Data-driven analysis",
+    title: "Statistical analysis",
     description:
-      "Statistical tools that help users examine distributions and historical patterns.",
+      "Examine number frequencies, distributions, combinations, and historical patterns through data.",
   },
   {
     icon: ShieldCheck,
     title: "Transparent insights",
     description:
-      "Clear distinctions between historical observations and uncertain future outcomes.",
+      "Understand what historical statistics reveal without confusing analysis with guaranteed predictions.",
   },
 ];
 
@@ -28,23 +29,24 @@ export default function AboutSection() {
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C95750]">
-              About LottoScope PH
+              About BilangLab PH
             </p>
 
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#173653] sm:text-4xl">
-              Understand the numbers. Not just the results.
+              Explore the data behind every draw.
             </h2>
 
             <p className="mt-6 text-base leading-8 text-slate-600">
-              LottoScope PH is a data exploration platform built to make
-              Philippine lotto history easier to browse, understand, and
-              analyze.
+              BilangLab PH is an independent data exploration platform
+              designed to make Philippine lotto history easier to browse,
+              understand, and analyze.
             </p>
 
             <p className="mt-4 text-base leading-8 text-slate-600">
-              By bringing historical results and statistical tools together, we
-              give users a clearer way to explore the information behind every
-              draw.
+              By bringing historical results and statistical tools
+              together, we provide a clearer way to examine number
+              patterns, explore combinations, and understand the data
+              behind every draw.
             </p>
           </div>
 
@@ -83,10 +85,11 @@ export default function AboutSection() {
           </h3>
 
           <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-500">
-            LottoScope PH is an independent analytics project and is not
-            affiliated with or endorsed by the Philippine Charity Sweepstakes
-            Office (PCSO). Historical statistics cannot predict winning numbers
-            or guarantee lottery outcomes. Please play responsibly.
+            BilangLab PH is an independent analytics project and is not
+            affiliated with or endorsed by the Philippine Charity
+            Sweepstakes Office (PCSO). Historical statistics cannot
+            predict winning numbers or guarantee lottery outcomes.
+            Please play responsibly.
           </p>
         </div>
       </div>
